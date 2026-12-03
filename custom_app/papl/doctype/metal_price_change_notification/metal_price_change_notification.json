@@ -1,0 +1,31 @@
+{
+ "doctype": "DocType",
+ "name": "Metal Price Change Notification",
+ "module": "papl",
+ "autoname": "hash",
+ "engine": "InnoDB",
+ "field_order": ["customer", "customer_email", "original_quotation", "item_code", "item_price", "price_update_id", "email_queue", "metal_name", "previous_metal_price", "new_metal_price", "price_increase_percentage", "notification_date", "email_status", "quotation_cancellation_status", "error_message"],
+ "fields": [
+  {"fieldname":"customer","fieldtype":"Link","label":"Customer","options":"Customer","in_list_view":1},
+  {"fieldname":"customer_email","fieldtype":"Data","label":"Customer Email"},
+  {"fieldname":"original_quotation","fieldtype":"Link","label":"Original Quotation","options":"Quotation","reqd":1,"in_list_view":1},
+  {"fieldname":"item_code","fieldtype":"Link","label":"Item","options":"Item","reqd":1},
+  {"fieldname":"item_price","fieldtype":"Link","label":"Item Price","options":"Item Price"},
+  {"fieldname":"price_update_id","fieldtype":"Data","label":"Price Update ID","reqd":1},
+  {"fieldname":"email_queue","fieldtype":"Link","label":"Email Queue","options":"Email Queue","read_only":1},
+  {"fieldname":"metal_name","fieldtype":"Data","label":"Metal Name","reqd":1,"in_list_view":1},
+  {"fieldname":"previous_metal_price","fieldtype":"Currency","label":"Previous Metal Price"},
+  {"fieldname":"new_metal_price","fieldtype":"Currency","label":"New Metal Price"},
+  {"fieldname":"price_increase_percentage","fieldtype":"Percent","label":"Price Increase Percentage"},
+  {"fieldname":"notification_date","fieldtype":"Datetime","label":"Notification Date"},
+  {"fieldname":"email_status","fieldtype":"Select","label":"Email Status","options":"Not Sent\nQueued\nSent\nFailed\nSkipped","in_list_view":1},
+  {"fieldname":"quotation_cancellation_status","fieldtype":"Select","label":"Quotation Invalidation Status","options":"Pending\nInvalidated\nCancelled\nFailed\nBlocked\nSkipped","in_list_view":1},
+  {"fieldname":"error_message","fieldtype":"Long Text","label":"Error Message"}
+ ],
+ "permissions": [
+  {"role":"System Manager","read":1,"write":1,"create":1,"delete":1,"print":1,"email":1,"export":1,"report":1,"share":1}
+ ],
+ "sort_field":"creation",
+ "sort_order":"DESC",
+ "track_changes":1
+}

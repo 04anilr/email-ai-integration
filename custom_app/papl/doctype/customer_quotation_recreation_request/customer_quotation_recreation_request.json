@@ -1,0 +1,27 @@
+{
+ "doctype":"DocType","name":"Customer Quotation Recreation Request","module":"papl","autoname":"hash","engine":"InnoDB","track_changes":1,
+ "field_order":["metal_notification","original_quotation","replacement_quotation","customer","customer_email","currency","request_status","approval_status","token_hash","token_expires_at","customer_response_at","old_total","new_total","approved_by","approved_at","rejection_reason","error_message"],
+ "fields":[
+  {"fieldname":"metal_notification","label":"Metal Notification","fieldtype":"Link","options":"Metal Price Change Notification","reqd":1,"unique":1,"in_list_view":1},
+  {"fieldname":"original_quotation","label":"Original Quotation","fieldtype":"Link","options":"Quotation","reqd":1,"in_list_view":1},
+  {"fieldname":"replacement_quotation","label":"Replacement Quotation","fieldtype":"Link","options":"Quotation","in_list_view":1},
+  {"fieldname":"customer","label":"Customer","fieldtype":"Link","options":"Customer","reqd":1,"in_list_view":1},
+  {"fieldname":"customer_email","label":"Customer Email","fieldtype":"Data","reqd":1},
+  {"fieldname":"currency","label":"Currency","fieldtype":"Link","options":"Currency","reqd":1},
+  {"fieldname":"request_status","label":"Request Status","fieldtype":"Select","options":"Awaiting Customer\nDeclined\nRate Unavailable\nAwaiting Approval\nApproved\nRejected","default":"Awaiting Customer","in_list_view":1},
+  {"fieldname":"approval_status","label":"Approval Status","fieldtype":"Select","options":"Not Requested\nPending\nApproved\nRejected","default":"Not Requested","in_list_view":1},
+  {"fieldname":"token_hash","label":"Token Hash","fieldtype":"Data","unique":1,"hidden":1},
+  {"fieldname":"token_expires_at","label":"Token Expires At","fieldtype":"Datetime"},
+  {"fieldname":"customer_response_at","label":"Customer Response At","fieldtype":"Datetime"},
+  {"fieldname":"old_total","label":"Original Total","fieldtype":"Currency"},
+  {"fieldname":"new_total","label":"Replacement Total","fieldtype":"Currency"},
+  {"fieldname":"approved_by","label":"Manager","fieldtype":"Link","options":"User"},
+  {"fieldname":"approved_at","label":"Decision Time","fieldtype":"Datetime"},
+  {"fieldname":"rejection_reason","label":"Rejection Reason","fieldtype":"Small Text"},
+  {"fieldname":"error_message","label":"Processing Error","fieldtype":"Long Text"}
+ ],
+ "permissions":[
+  {"role":"System Manager","read":1,"write":1,"create":1,"report":1,"export":1},
+  {"role":"Sales Manager","read":1,"write":1,"create":1,"report":1,"export":1}
+ ],"sort_field":"creation","sort_order":"DESC"
+}

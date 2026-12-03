@@ -1,0 +1,63 @@
+<main class="qad-shell" id="quotation-approval-dashboard">
+	<header class="qad-header">
+		<div>
+			<p class="qad-eyebrow">Sales Operations</p>
+			<h1>Quotation Approval Dashboard</h1>
+			<p class="qad-subtitle">Review customer quotation recreation requests, price changes, and approval history.</p>
+		</div>
+		<a class="qad-desk-link" href="/app/quotation-recreation-approval">Open Desk Approval Page</a>
+	</header>
+
+	<div class="qad-alert" id="qad-alert" role="status" hidden></div>
+	<section class="qad-summary" aria-label="Quotation summary">
+		<div class="qad-card"><span>Total Quotations</span><strong id="qad-total">—</strong></div>
+		<div class="qad-card"><span>Pending Approvals</span><strong id="qad-pending">—</strong></div>
+		<div class="qad-card"><span>Approved Quotations</span><strong id="qad-approved">—</strong></div>
+		<div class="qad-card"><span>Rejected Quotations</span><strong id="qad-rejected">—</strong></div>
+		<div class="qad-card qad-card-warm"><span>Awaiting Customer Response</span><strong id="qad-awaiting">—</strong></div>
+	</section>
+
+	<section class="qad-panel">
+		<div class="qad-panel-heading">
+			<div><h2>Quotation Requests</h2><p>Search and filter quotation recreation records</p></div>
+			<button class="qad-button qad-button-light" id="qad-refresh" type="button">Refresh</button>
+		</div>
+		<form class="qad-filters" id="qad-filters">
+			<label class="qad-search">Search<input type="search" name="search" placeholder="Quotation number or customer"></label>
+			<label>Approval Status<select name="approval_status"><option value="">All statuses</option><option>Pending</option><option>Approved</option><option>Rejected</option><option>Awaiting Customer</option><option>Not Requested</option></select></label>
+			<label>Customer Response<select name="customer_response"><option value="">All responses</option><option>Yes</option><option>No</option><option>Pending</option></select></label>
+			<label>From<input type="date" name="date_from"></label>
+			<label>To<input type="date" name="date_to"></label>
+			<label>Company<select name="company"><option value="">All companies</option></select></label>
+			<button class="qad-button qad-button-primary" type="submit">Apply Filters</button>
+		</form>
+		<div class="qad-table-wrap" aria-live="polite">
+			<div class="qad-loading" id="qad-loading">Loading quotation requests…</div>
+			<table class="qad-table" id="qad-table" hidden>
+				<thead><tr>
+					<th>Quotation ID</th><th>Original Quotation</th><th>Customer</th><th>Customer Email</th>
+					<th>Old Amount</th><th>New Amount</th><th>Price Difference</th><th>Customer Response</th>
+					<th>Created On</th><th>Approval Status</th><th>Actions</th>
+				</tr></thead>
+				<tbody id="qad-rows"></tbody>
+			</table>
+			<div class="qad-empty" id="qad-empty" hidden><strong>No quotation requests found</strong><span>Try changing the search or filters.</span></div>
+		</div>
+		<footer class="qad-pagination"><span id="qad-page-info"></span><div><button class="qad-button qad-button-light" id="qad-prev" type="button">Previous</button><button class="qad-button qad-button-light" id="qad-next" type="button">Next</button></div></footer>
+	</section>
+</main>
+
+<dialog class="qad-dialog" id="qad-details-dialog" aria-labelledby="qad-details-title">
+	<div class="qad-dialog-head"><div><p class="qad-eyebrow">Request Details</p><h2 id="qad-details-title">Quotation Details</h2></div><button class="qad-close" data-close="qad-details-dialog" aria-label="Close">×</button></div>
+	<div class="qad-dialog-body" id="qad-details-content"><div class="qad-loading">Loading details…</div></div>
+</dialog>
+
+<dialog class="qad-dialog qad-reject-dialog" id="qad-reject-dialog" aria-labelledby="qad-reject-title">
+	<form id="qad-reject-form" method="dialog">
+		<div class="qad-dialog-head"><div><p class="qad-eyebrow">Manager Decision</p><h2 id="qad-reject-title">Reject Quotation</h2></div><button type="button" class="qad-close" data-close="qad-reject-dialog" aria-label="Close">×</button></div>
+		<label>Rejection reason<textarea name="reason" rows="4" required maxlength="2000" placeholder="Explain why this quotation is being rejected"></textarea></label>
+		<div class="qad-dialog-actions"><button class="qad-button qad-button-light" type="button" data-close="qad-reject-dialog">Cancel</button><button class="qad-button qad-button-danger" type="submit">Reject Request</button></div>
+	</form>
+</dialog>
+
+<div class="qad-toast" id="qad-toast" role="status" aria-live="polite"></div>

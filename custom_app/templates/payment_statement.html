@@ -1,0 +1,50 @@
+<style>
+.payment-statement { font-family: Arial, sans-serif; color: #263238; font-size: 11px; }
+.payment-statement h1 { color: #17324d; margin: 0 0 6px; font-size: 22px; }
+.payment-statement h2 { color: #17324d; border-bottom: 1px solid #d5dde5; padding-bottom: 5px; margin-top: 20px; font-size: 14px; }
+.payment-statement .muted { color: #657786; }
+.payment-statement .summary { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.payment-statement .summary td { padding: 8px; border: 1px solid #d5dde5; }
+.payment-statement .summary td:last-child { text-align: right; font-weight: bold; }
+.payment-statement table.history { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.payment-statement .history th { background: #17324d; color: #fff; text-align: left; padding: 7px; }
+.payment-statement .history td { border-bottom: 1px solid #d5dde5; padding: 7px; }
+.payment-statement .right { text-align: right; }
+.payment-statement .status { display: inline-block; padding: 5px 10px; background: #eaf1f6; border-radius: 3px; font-weight: bold; }
+</style>
+<div class="payment-statement">
+	<h1>Customer Payment Statement</h1>
+	{% set company_record = frappe.get_doc('Company', doc.company) %}
+	{% if company_record.company_logo %}<img src="{{ frappe.utils.get_url(company_record.company_logo) }}" alt="{{ doc.company }}" style="max-height: 58px; max-width: 180px;">{% endif %}
+	<p class="muted">{{ company_record.company_name or doc.company }}{% if doc.company_address_display %}<br>{{ doc.company_address_display }}{% endif %}{% if company_record.email %}<br>{{ company_record.email }}{% endif %}{% if company_record.phone_no %} · {{ company_record.phone_no }}{% endif %}</p>
+	<div style="width: 100%; display: flex; justify-content: space-between;">
+		<div><strong>Customer</strong><br>{{ doc.customer_name or doc.customer }}<br>{{ frappe.db.get_value('Customer', doc.customer, 'email_id') or doc.contact_email or '' }}{% if doc.customer_address %}<br>{{ doc.address_display or '' }}{% endif %}</div>
+		<div><strong>Invoice</strong><br>{{ doc.name }}<br>Invoice date: {{ frappe.utils.formatdate(doc.posting_date) }}<br>Due date: {{ frappe.utils.formatdate(doc.due_date) if doc.due_date else '' }}<br>Currency: {{ doc.currency }}<br>Status: {{ doc.status }}</div>
+	</div>
+	<h2>Payment Summary</h2>
+	{% set outstanding = doc.outstanding_amount or 0 %}
+	{# paid_amount can remain zero for allocated Payment Entries; outstanding is the ledger-maintained balance. #}
+	{% set received = (doc.grand_total or 0) - outstanding %}
+	{% if received < 0 %}{% set received = 0 %}{% endif %}
+	{% set payment_percentage = (received / doc.grand_total * 100) if doc.grand_total else 0 %}
+	<table class="summary">
+		<tr><td>Invoice Amount</td><td>{{ frappe.utils.fmt_money(doc.grand_total, currency=doc.currency) }}</td></tr>
+		<tr><td>Total Amount Received</td><td>{{ frappe.utils.fmt_money(received, currency=doc.currency) }}</td></tr>
+		<tr><td>Outstanding Amount</td><td>{{ frappe.utils.fmt_money(outstanding, currency=doc.currency) }}</td></tr>
+		<tr><td>Payment Percentage</td><td>{{ '%.2f'|format(payment_percentage) }}%</td></tr>
+		<tr><td>Payment Status</td><td><span class="status">{% if outstanding <= 0 and received >= doc.grand_total %}Paid{% elif received > 0 %}Partially Paid{% else %}Unpaid{% endif %}</span></td></tr>
+	</table>
+	<h2>Payment and Allocation History</h2>
+	{% set payments = frappe.get_all('Payment Ledger Entry', filters={'against_voucher_type':'Sales Invoice','against_voucher_no':doc.name,'party_type':'Customer','party':doc.customer,'company':doc.company,'delinked':0,'amount':['<',0]}, fields=['posting_date','voucher_type','voucher_no','amount','account_currency','amount_in_account_currency'], order_by='posting_date asc, voucher_type asc, voucher_no asc', limit_page_length=0) %}
+	<table class="history">
+		<thead><tr><th>Payment Date</th><th>Payment Reference</th><th>Amount</th></tr></thead>
+		<tbody>
+		{% for payment in payments %}
+		<tr><td>{{ frappe.utils.formatdate(payment.posting_date) }}</td><td>{{ payment.voucher_type }} {{ payment.voucher_no }}</td><td class="right">{{ frappe.utils.fmt_money(-payment.amount_in_account_currency, currency=payment.account_currency) }} {{ payment.account_currency }}</td></tr>
+		{% else %}
+		<tr><td colspan="3" class="muted">No allocated payment entries are recorded for this invoice.</td></tr>
+		{% endfor %}
+		</tbody>
+	</table>
+	<p class="muted" style="margin-top: 22px;">This statement reflects allocations currently recorded in ERPNext for this Sales Invoice.</p>
+</div>

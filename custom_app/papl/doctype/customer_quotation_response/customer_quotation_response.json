@@ -1,0 +1,20 @@
+{
+ "doctype":"DocType","name":"Customer Quotation Response","module":"papl","autoname":"hash","engine":"InnoDB","track_changes":1,
+ "field_order":["recreation_request","original_quotation","replacement_quotation","customer","customer_email","email_subject","email_body","email_message_id","response_type","response_time","source","processing_status","error_message"],
+ "fields":[
+  {"fieldname":"recreation_request","label":"Recreation Request","fieldtype":"Link","options":"Customer Quotation Recreation Request","reqd":1,"in_list_view":1},
+  {"fieldname":"original_quotation","label":"Original Quotation","fieldtype":"Link","options":"Quotation","reqd":1},
+  {"fieldname":"replacement_quotation","label":"Replacement Quotation","fieldtype":"Link","options":"Quotation"},
+  {"fieldname":"customer","label":"Customer","fieldtype":"Link","options":"Customer","reqd":1},
+  {"fieldname":"customer_email","label":"Customer Email","fieldtype":"Data"},
+  {"fieldname":"email_subject","label":"Email Subject","fieldtype":"Small Text"},
+  {"fieldname":"email_body","label":"Email Body","fieldtype":"Long Text"},
+  {"fieldname":"email_message_id","label":"Email Message ID","fieldtype":"Data","unique":1},
+  {"fieldname":"response_type","label":"Response","fieldtype":"Select","options":"Yes\nNo\nOther","reqd":1,"in_list_view":1},
+  {"fieldname":"response_time","label":"Response Time","fieldtype":"Datetime","reqd":1},
+  {"fieldname":"source","label":"Source","fieldtype":"Select","options":"Secure Link\nAuthenticated Incoming Email","reqd":1},
+  {"fieldname":"processing_status","label":"Processing Status","fieldtype":"Select","options":"Recorded\nIgnored\nFailed","default":"Recorded"},
+  {"fieldname":"error_message","label":"Error","fieldtype":"Long Text"}
+ ],
+ "permissions":[{"role":"System Manager","read":1,"report":1,"export":1},{"role":"Sales Manager","read":1,"report":1,"export":1}],"sort_field":"creation","sort_order":"DESC"
+}

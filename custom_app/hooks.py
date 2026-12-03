@@ -5,6 +5,51 @@ app_description = "papl"
 app_email = "papl5434@gmail.com"
 app_license = "mit"
 
+doc_events = {
+	"Item Price": {
+		"before_insert": "custom_app.metal_price.require_confirmed_metal_price_creation",
+		"on_update": "custom_app.metal_price.on_item_price_update",
+	},
+	"Quotation": {
+		"before_insert": "custom_app.quotation_reminders.set_default_quotation_validity",
+		"validate": "custom_app.metal_price.preserve_quotation_invalidation",
+		"before_submit": "custom_app.metal_price.prevent_invalidated_quotation_submission",
+	},
+	"Payment Entry": {
+		"on_submit": "custom_app.payment_tracking.on_payment_voucher_change",
+		"on_cancel": "custom_app.payment_tracking.on_payment_voucher_change",
+		"on_update_after_submit": "custom_app.payment_tracking.on_payment_voucher_change",
+	},
+	"Journal Entry": {
+		"on_submit": "custom_app.payment_tracking.on_payment_voucher_change",
+		"on_cancel": "custom_app.payment_tracking.on_payment_voucher_change",
+		"on_update_after_submit": "custom_app.payment_tracking.on_payment_voucher_change",
+	},
+	"Unreconcile Payment": {
+		"on_submit": "custom_app.payment_tracking.on_unreconcile_payment_submit",
+	},
+	"Sales Invoice": {
+		"on_submit": "custom_app.payment_tracking.on_sales_invoice_submit",
+		"on_cancel": "custom_app.payment_tracking.on_sales_invoice_submit",
+	},
+	"Communication": {
+		"after_insert": "custom_app.quotation_recreation.on_communication_received",
+	},
+}
+
+after_migrate = "custom_app.setup.after_migrate"
+
+scheduler_events = {
+	"daily": [
+		"custom_app.quotation_reminders.send_due_quotation_reminders",
+		"custom_app.payment_tracking.sync_email_delivery_statuses",
+	],
+}
+
+page_js = {
+	"quotation-recreation-approval": "public/js/quotation_recreation_approval.js",
+}
+
 # Apps
 # ------------------
 
