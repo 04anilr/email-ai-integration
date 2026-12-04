@@ -37,6 +37,11 @@ doc_events = {
 	},
 }
 
+doctype_js = {
+	"Communication": "public/js/communication_email_classification.js",
+	"Email Quotation Request": "public/js/email_quotation_request.js",
+}
+
 after_migrate = "custom_app.setup.after_migrate"
 
 scheduler_events = {

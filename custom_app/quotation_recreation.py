@@ -196,6 +196,9 @@ def _record_customer_response(request, response, source, message_id=None, subjec
 
 def on_communication_received(doc, method=None):
 	"""Accept only exact YES/NO replies from the request's customer and unique Message-ID."""
+	from custom_app.email_classification import enqueue_incoming_communication
+
+	enqueue_incoming_communication(doc, method)
 	if doc.sent_or_received != "Received" or doc.communication_medium != "Email":
 		return
 	if not doc.message_id or not doc.sender:

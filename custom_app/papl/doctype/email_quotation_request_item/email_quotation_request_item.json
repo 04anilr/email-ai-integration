@@ -1,0 +1,18 @@
+{
+ "doctype":"DocType",
+ "name":"Email Quotation Request Item",
+ "module":"papl",
+ "istable":1,
+ "editable_grid":1,
+ "engine":"InnoDB",
+ "field_order":["item_name","item_code","description","quantity","uom","matching_status"],
+ "fields":[
+  {"fieldname":"item_name","label":"Item Name","fieldtype":"Data","reqd":1,"in_list_view":1},
+  {"fieldname":"item_code","label":"Item Code","fieldtype":"Link","options":"Item","in_list_view":1},
+  {"fieldname":"description","label":"Description","fieldtype":"Small Text"},
+  {"fieldname":"quantity","label":"Quantity","fieldtype":"Float","in_list_view":1},
+  {"fieldname":"uom","label":"UOM","fieldtype":"Link","options":"UOM","in_list_view":1},
+  {"fieldname":"matching_status","label":"Matching Status","fieldtype":"Select","options":"Matched\nUnmatched\nMultiple Matches","default":"Unmatched","in_list_view":1}
+ ],
+ "permissions":[]
+}
